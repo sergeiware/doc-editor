@@ -16,8 +16,8 @@ queue_rules:
       - "-closed"
       - "-conflict"
       - "-from-fork"
-      - "head-repo-full-name = sergeiwallace/doc-editor"
-      - "-label = do-not-merge"
+      - "head-repo-full-name = sergeiware/doc-editor"
+      - "check-success = ai-harness/task-link"
       - "check-success = test"
     merge_conditions: []
     merge_method: squash
@@ -39,8 +39,8 @@ pull_request_rules:
       - "-closed"
       - "-conflict"
       - "-from-fork"
-      - "head-repo-full-name = sergeiwallace/doc-editor"
-      - "-label = do-not-merge"
+      - "head-repo-full-name = sergeiware/doc-editor"
+      - "check-success = ai-harness/task-link"
       - "check-success = test"
     actions:
       queue:
