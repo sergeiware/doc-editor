@@ -27,6 +27,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
+      - name: Verify package tarball
+        run: npm pack --dry-run
       - name: Tests selected from the change
         if: github.event_name == 'pull_request'
         run: node scripts/select-tests.mjs "origin/${{ github.base_ref }}"
