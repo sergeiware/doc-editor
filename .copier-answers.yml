@@ -1,10 +1,11 @@
-_commit: v1.18.0-361-g29f6179
+_commit: v1.18.0-374-g62ea965
 _src_path: https://github.com/sergeiwallace/project-template
 ci_mergify_queue_skip: true
 ci_runs_on: ubuntu-latest
 ci_triggers: pr_and_schedule
 dev_branch: main
 github_org_features: false
+github_owner: ''
 include_ci: true
 include_python_tests: true
 include_session_config: true
@@ -16,13 +17,11 @@ mergify_max_parallel_checks: 2
 owns_ci_workflow: false
 owns_installer_hooks: false
 project_description: 'A doc viewer and editor inside the Claude Code TUI, built as
-  a Claude Code mod: rendered, interactive markdown, HTML and PDF'
+    a Claude Code mod: rendered, interactive markdown, HTML and PDF'
 project_name: doc-editor
 project_vision: ''
 public_repo: true
 secrets_backend: keychain
 task_link_status: true
 tech_stack: typescript
-tmux_tag: ded
 use_jira: false
-use_obsidian: true

@@ -2,8 +2,6 @@
 
 default_stages: [pre-commit]
 
-exclude: ^\.beads/
-
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
@@ -29,7 +27,7 @@ repos:
     hooks:
       - id: markdownlint-cli2
         args: [--fix]
-        exclude: ^(\.claude/|\.githooks/|node_modules/|docs/research/)
+        exclude: ^(\.githooks/|node_modules/|docs/research/)
 
 
 
@@ -41,17 +39,12 @@ repos:
 
   - repo: local
     hooks:
-      - id: validate-claude-settings
-        name: validate .claude/settings.json hook script refs exist
-        entry: validate-claude-settings
+      - id: frontend-standard-gate
+        name: frontend standard gate (PWA, iOS Safari meta tags, favicons, CSS ratchet)
+        entry: python3 scripts/frontend_standard_gate.py
         language: system
         pass_filenames: false
         always_run: true
-      - id: comment-ratchet
-        name: comment ratchet (no new code comments; comment-baseline.json only shrinks)
-        entry: python3 scripts/comment_ratchet.py
-        language: system
-
       - id: select-tests
         name: Vitest tests related to the files changed since the merge-base with origin/main
         entry: node scripts/select-tests.mjs
@@ -107,24 +100,3 @@ repos:
         stages: [pre-push]
         pass_filenames: false
         always_run: true
-      - id: bd-precommit-validate
-        name: bd dual-ID invariant (a staged .beads/issues.jsonl mirror, if tracked)
-        entry: bd-precommit-validate
-        language: system
-        pass_filenames: false
-        always_run: true
-      - id: bd-blocked-comment
-        name: every blocked Beads issue carries its transition comment
-        entry: bash -c 'if [ ! -d .beads ]; then exit 0; fi; bd-blocked-check --current-repo --stage; rc=$?; if [ "$rc" -eq 2 ]; then echo "bd-blocked-comment (.beads store exists but could not be read, exit 2)" >&2; fi; exit "$rc"'
-        language: system
-        stages: [pre-commit]
-        pass_filenames: false
-        always_run: true
-
-      - id: public-repo-name-check
-        name: no employer infrastructure names in a public repo
-        entry: public-repo-name-check
-        language: system
-        stages: [pre-commit]
-        types: [text]
-        exclude: ^docs/asks/

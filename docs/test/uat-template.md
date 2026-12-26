@@ -3,7 +3,7 @@ title: "UAT — [Feature Name]"
 category: test
 tags: [uat-template]
 status: active
-source: sergei
+source: template
 ---
 
 ## UAT — [Feature Name]
