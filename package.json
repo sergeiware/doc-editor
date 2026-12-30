@@ -13,7 +13,7 @@
   },
   "devDependencies": {
     "@types/node": "^24.19.2",
-    "markdownlint-cli2": "^0.21.0",
+    "markdownlint-cli2": "^0.25.0",
     "rolldown": "^1.2.14",
     "typescript": "^7.0.2",
     "vitest": "^5.0.5"
